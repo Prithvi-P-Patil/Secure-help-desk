@@ -27,7 +27,7 @@ I learnt more about the project and application factory, instance folder, SQLite
 ### What I learned
 I learned more on SQLite as it is a new sector for me
 
-## Day 3 - Wednesday 29 November 2026
+## Day 3 - Sunday 29 November 2026
 
 ### What I learned
 I learnt more on password hashing , did a test coding (Flaskr),placeholders (SQL injection), sessions, login_required, templates + auto-escaping, ownership checks
@@ -35,7 +35,8 @@ I learnt more on password hashing , did a test coding (Flaskr),placeholders (SQL
 ### Problems occured and i fixed 
 - I had forgot to write in the create funtion which lead to the page not loading properly, had errors.
 - Tested the test code and verified 3 things
- 1. Once a user logs in and creates a note , a different user can only view it and not edit it.
+ 1. Once a user logs in and creates a note , a different user can only view it and not edit it.(typed the URL /2/update as Bob and got 403 Forbidden, which is the server-side check (it shows defence in depth more clearly)
  2. XSS is not alowed , the code does not execute any scripts provided by the user.
+ 3. login-redirect test - User was logged out then I directly put in the create URL , the page redirected to the login page.
 - Defence in depth was implied by not showing the edit button to the new logged in user.
 
