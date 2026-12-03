@@ -41,7 +41,7 @@ Added: full `flaskr/` package from local `flask-practice`
 Updated: `README.md`, this log, `docs/commit-report.md`  
 Status: Days 1–3 practice code aligned.
 
-### 007 — (today) — Thu 3 Dec 2026
+### 007 — `ff223a5` — Thu 3 Dec 2026
 **Add helpdesk app with user tickets and admin controls**  
 Added: `helpdesk/` (auth, tickets, admin users), `docs/helpdesk-plan.md`  
 Updated: `app.py` entry point, `README.md`, this log, progress log  
