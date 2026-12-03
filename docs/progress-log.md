@@ -40,3 +40,10 @@ I learnt more on password hashing , did a test coding (Flaskr),placeholders (SQL
  3. login-redirect test - User was logged out then I directly put in the create URL , the page redirected to the login page.
 - Defence in depth was implied by not showing the edit button to the new logged in user.
 
+## Project sync – Wednesday 3 December 2026
+
+### What I did
+- Brought the local Flaskr practice app (`flaskr/`) into this GitHub repo so Days 2–3 match the progress log
+- Updated README with setup/run steps and security checklist
+- Kept Day 1 `app.py` as the original hello app
+
