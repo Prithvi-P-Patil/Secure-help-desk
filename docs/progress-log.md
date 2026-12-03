@@ -47,3 +47,13 @@ I learnt more on password hashing , did a test coding (Flaskr),placeholders (SQL
 - Updated README with setup/run steps and security checklist
 - Kept Day 1 `app.py` as the original hello app
 
+## Helpdesk MVP – Thursday 3 December 2026
+
+### What I did
+- Built `helpdesk/` as the main app: register/login, tickets, admin user management
+- Pointed `app.py` at `helpdesk.create_app()`
+- Users: create / view / edit / delete **own** tickets only
+- Admin: view all tickets, set status **Open** or **Closed**, delete any ticket, manage roles at `/admin/users`
+- Seeded admin account on `init-db` (`admin` / `admin`)
+- Kept `flaskr/` and docs for coursework evidence
+

@@ -1,7 +1,3 @@
-from flask import Flask
+from helpdesk import create_app
 
-app = Flask(__name__)
-
-@app.route("/")
-def hello_world():
-    return "<p>Test secure web development</p>"
+app = create_app()

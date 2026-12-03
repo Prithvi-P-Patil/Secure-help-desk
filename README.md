@@ -1,29 +1,17 @@
-# Secure-help-desk
+# Secure Helpdesk Ticketing System
 
-Secure Web Development project – Helpdesk Ticket System.
+Register/login helpdesk with user tickets and admin controls.
 
-This repo now includes the full early coursework stack:
-
-1. **Day 1** – minimal Flask hello app (`app.py`)
-2. **Days 2–3** – Flaskr practice app (`flaskr/`) covering app factory, SQLite, auth, sessions, ownership checks, and XSS/SQLi-safe patterns
-3. **Next** – evolve into the helpdesk ticket system on top of these secure Flask foundations
-
-## Project layout
+## Layout
 
 ```
 Secure-help-desk/
-├── app.py                 # Day 1 minimal home page
-├── flaskr/                # Day 2–3 Flaskr practice application
-│   ├── __init__.py        # application factory
-│   ├── db.py / schema.sql # SQLite + instance DB
-│   ├── auth.py            # register/login, hashing, sessions, login_required
-│   ├── blog.py            # posts + ownership (403) checks
-│   ├── templates/         # Jinja auto-escaping (XSS defence)
-│   └── static/
+├── app.py
+├── helpdesk/       # main app
+├── flaskr/         # practice (coursework)
+├── docs/
 ├── requirements.txt
-└── docs/
-    ├── progress-log.md
-    └── commit-report.md
+└── instance/
 ```
 
 ## Setup
@@ -32,9 +20,12 @@ Secure-help-desk/
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+flask --app app init-db
 ```
 
-## Run Day 1 hello app
+`init-db` creates tables and seed admin: **admin / admin**
+
+## Run
 
 ```bash
 flask --app app run --port 5001
@@ -42,33 +33,15 @@ flask --app app run --port 5001
 
 Open http://127.0.0.1:5001/
 
-## Run Flaskr (Days 2–3)
+## Roles
 
-```bash
-flask --app flaskr init-db
-flask --app flaskr run --port 5001
-```
-
-Open http://127.0.0.1:5001/
-
-- Register / log in under `/auth`
-- Create posts (login required)
-- Only the author sees Edit; other users get **403** if they force `/<id>/update`
-
-`instance/` and `.venv/` stay local (gitignored).
-
-## Security patterns already in Flaskr
-
-| Control | Where |
-|--------|--------|
-| Password hashing | `flaskr/auth.py` (`generate_password_hash` / `check_password_hash`) |
-| SQL placeholders | `auth.py`, `blog.py` (`?` binds) |
-| Sessions + `login_required` | `auth.py`; used on create/update/delete |
-| Ownership → 403 | `blog.get_post()` |
-| XSS auto-escape | Jinja `{{ ... }}` in templates |
-| Defence in depth (UI) | Edit link only for post author |
+| Role | Can do |
+|------|--------|
+| **User** | Register, log in, create tickets, view/edit/delete **own** tickets |
+| **Admin** | View all tickets, change status, delete any ticket, manage users at `/admin/users` |
 
 ## Docs
 
 - [Progress log](docs/progress-log.md)
 - [Commit report](docs/commit-report.md)
+- [Helpdesk plan](docs/helpdesk-plan.md)

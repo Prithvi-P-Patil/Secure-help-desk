@@ -35,23 +35,31 @@ Status: narrative only — Flaskr code was still local.
 Changed: Day 3 date + 403 / login-redirect test notes  
 Status: docs only.
 
-### 006 — (pending) — 3 Dec 2026
+### 006 — `1fb29cf` — Thu 3 Dec 2026 (local; push if needed)
 **Add Flaskr practice app and align Days 2–3 with GitHub**  
 Added: full `flaskr/` package from local `flask-practice`  
 Updated: `README.md`, this log, `docs/commit-report.md`  
-Status: Days 1–3 code + docs aligned on GitHub. Helpdesk features still next.
+Status: Days 1–3 practice code aligned.
+
+### 007 — (today) — Thu 3 Dec 2026
+**Add helpdesk app with user tickets and admin controls**  
+Added: `helpdesk/` (auth, tickets, admin users), `docs/helpdesk-plan.md`  
+Updated: `app.py` entry point, `README.md`, this log, progress log  
+Status: Users create/edit/delete own tickets; admin views all, sets Open/Closed, manages users. Seed admin: `admin` / `admin`.
 
 ---
 
-## Current tree (aligned)
+## Current tree
 
 ```
-app.py                 → Day 1
-flaskr/                → Days 2–3 (factory, SQLite, auth, blog, templates)
+app.py                 → boots helpdesk
+helpdesk/              → main Secure Helpdesk app
+flaskr/                → Days 2–3 practice (kept)
 requirements.txt
 docs/progress-log.md
 docs/commit-report.md
 docs/commit-history-log.md
+docs/helpdesk-plan.md
 ```
 
-*Updated 3 December 2026 after project alignment.*
+*Updated 3 December 2026 after helpdesk MVP commit.*
