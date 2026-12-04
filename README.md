@@ -1,17 +1,25 @@
 # Secure Helpdesk Ticketing System
 
-Register/login helpdesk with user tickets and admin controls.
+Flask helpdesk for coursework: users raise tickets; admins manage status and accounts.
+
+## Features
+
+- Register / login / logout with hashed passwords and sessions
+- Users create, view, edit, and delete **their own** tickets
+- Admins see **all** tickets, set status **Open** or **Closed**, delete any ticket
+- Admins manage roles at `/admin/users`
+- Jinja auto-escaping (XSS), SQL placeholders, ownership **403**, `login_required`
 
 ## Layout
 
 ```
 Secure-help-desk/
-├── app.py
-├── helpdesk/       # main app
-├── flaskr/         # practice (coursework)
-├── docs/
+├── app.py              # entry: helpdesk.create_app()
+├── helpdesk/           # main app (auth, tickets, admin)
+├── flaskr/             # earlier practice app (kept for coursework)
+├── docs/               # logs, plan, test evidence
 ├── requirements.txt
-└── instance/
+└── instance/           # local SQLite (gitignored)
 ```
 
 ## Setup
@@ -33,15 +41,19 @@ flask --app app run --port 5001
 
 Open http://127.0.0.1:5001/
 
-## Roles
+## Security (three checks documented)
 
-| Role | Can do |
-|------|--------|
-| **User** | Register, log in, create tickets, view/edit/delete **own** tickets |
-| **Admin** | View all tickets, change status, delete any ticket, manage users at `/admin/users` |
+| Control | How we tested | Evidence |
+|--------|----------------|----------|
+| Ownership | Other user opens `/<id>/update` → **403** | `docs/evidence/27-bob-403-edit-others-ticket.png` |
+| XSS | Ticket body `<script>…</script>` shows as text | `docs/evidence/23-xss-escaped-as-text.png` |
+| Login required | Logged out `/create` → redirect to login | `docs/evidence/31-logout-create-redirects-login.png` |
+
+Full pass list: [docs/evidence/helpdesk-test-results-2026-12-04.md](docs/evidence/helpdesk-test-results-2026-12-04.md)
 
 ## Docs
 
 - [Progress log](docs/progress-log.md)
-- [Commit report](docs/commit-report.md)
+- [Commit history](docs/commit-history-log.md)
 - [Helpdesk plan](docs/helpdesk-plan.md)
+- [Test evidence](docs/evidence/README.md)
