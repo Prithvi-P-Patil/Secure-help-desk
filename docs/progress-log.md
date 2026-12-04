@@ -57,3 +57,14 @@ I learnt more on password hashing , did a test coding (Flaskr),placeholders (SQL
 - Seeded admin account on `init-db` (`admin` / `admin`)
 - Kept `flaskr/` and docs for coursework evidence
 
+## Testing and docs – Friday 4 December 2026
+
+### What I did
+- Ran full functional/security checks (register, tickets, ownership 403, XSS, admin, login redirect)
+- Stored evidence under `docs/evidence/` with a pass table and screenshots
+- Documented three major security features in `docs/security-features.md`
+- Updated README with features, roles, and security evidence links
+
+### Result
+Helpdesk MVP is demonstrable: user ticket CRUD, admin controls, and the three security checks are recorded for the CA.
+

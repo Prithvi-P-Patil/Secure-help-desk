@@ -47,6 +47,22 @@ Added: `helpdesk/` (auth, tickets, admin users), `docs/helpdesk-plan.md`
 Updated: `app.py` entry point, `README.md`, this log, progress log  
 Status: Users create/edit/delete own tickets; admin views all, sets Open/Closed, manages users. Seed admin: `admin` / `admin`.
 
+### 008 — `74a73e5` — Fri 4 Dec 2026
+**Add functional and security test evidence**  
+Added: `docs/evidence/` (pass table + key screenshots)  
+Status: Ownership 403, XSS escape, admin flows, and login redirect recorded.
+
+### 009 — `1767d45` — Fri 4 Dec 2026
+**Document security features and polish project README**  
+Added: `docs/security-features.md`  
+Updated: `README.md` (features, roles, security table)  
+Status: README suitable for GitHub demo / CA appendix.
+
+### 010 — (this commit) — Fri 4 Dec 2026
+**Record testing completion in progress and commit logs**  
+Updated: `docs/progress-log.md`, this log  
+Status: Helpdesk MVP marked demonstrable for coursework.
+
 ---
 
 ## Current tree
@@ -60,6 +76,8 @@ docs/progress-log.md
 docs/commit-report.md
 docs/commit-history-log.md
 docs/helpdesk-plan.md
+docs/security-features.md
+docs/evidence/         → test screenshots + results
 ```
 
-*Updated 3 December 2026 after helpdesk MVP commit.*
+*Updated 4 December 2026 after testing and documentation commits.*
