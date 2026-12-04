@@ -58,7 +58,7 @@ Added: `docs/security-features.md`
 Updated: `README.md` (features, roles, security table)  
 Status: README suitable for GitHub demo / CA appendix.
 
-### 010 — (this commit) — Fri 4 Dec 2026
+### 010 — `aa00dbf` — Fri 4 Dec 2026
 **Record testing completion in progress and commit logs**  
 Updated: `docs/progress-log.md`, this log  
 Status: Helpdesk MVP marked demonstrable for coursework.
