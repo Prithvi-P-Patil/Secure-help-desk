@@ -1,25 +1,25 @@
 # Secure Helpdesk Ticketing System
 
-Flask helpdesk for coursework: users raise tickets; admins manage status and accounts.
+Helpdesk ticket app built with Flask and SQLite.
 
 ## Features
 
-- Register / login / logout with hashed passwords and sessions
-- Users create, view, edit, and delete **their own** tickets
-- Admins see **all** tickets, set status **Open** or **Closed**, delete any ticket
-- Admins manage roles at `/admin/users`
-- Jinja auto-escaping (XSS), SQL placeholders, ownership **403**, `login_required`
+- Register, login, logout
+- Users can create, view, edit and delete their own tickets
+- Admins can view all tickets, set status Open or Closed, delete any ticket
+- Admins can manage user roles at `/admin/users`
+- Password hashing, sessions, SQL placeholders, ownership checks (403), XSS auto-escape
 
 ## Layout
 
 ```
 Secure-help-desk/
-├── app.py              # entry: helpdesk.create_app()
-├── helpdesk/           # main app (auth, tickets, admin)
-├── flaskr/             # earlier practice app (kept for coursework)
-├── docs/               # logs, plan, test evidence
+├── app.py
+├── helpdesk/
+├── flaskr/
+├── docs/
 ├── requirements.txt
-└── instance/           # local SQLite (gitignored)
+└── instance/
 ```
 
 ## Setup
@@ -31,7 +31,7 @@ pip install -r requirements.txt
 flask --app app init-db
 ```
 
-`init-db` creates tables and seed admin: **admin / admin**
+Seed admin after init-db: **admin / admin**
 
 ## Run
 
@@ -39,27 +39,28 @@ flask --app app init-db
 flask --app app run --port 5001
 ```
 
-Open http://127.0.0.1:5001/
+http://127.0.0.1:5001/
 
-## Security (three checks documented)
+## Security tests
 
-| Control | How we tested | Evidence |
-|--------|----------------|----------|
-| Ownership | Other user opens `/<id>/update` → **403** | `docs/evidence/27-bob-403-edit-others-ticket.png` |
-| XSS | Ticket body `<script>…</script>` shows as text | `docs/evidence/23-xss-escaped-as-text.png` |
-| Login required | Logged out `/create` → redirect to login | `docs/evidence/31-logout-create-redirects-login.png` |
+| Check | Result | File |
+|-------|--------|------|
+| Ownership | Other user gets 403 | `docs/evidence/27-bob-403-edit-others-ticket.png` |
+| XSS | Script shown as text | `docs/evidence/23-xss-escaped-as-text.png` |
+| Login required | `/create` redirects to login | `docs/evidence/31-logout-create-redirects-login.png` |
 
-Full pass list: [docs/evidence/helpdesk-test-results-2026-12-04.md](docs/evidence/helpdesk-test-results-2026-12-04.md)
+More: [docs/evidence/helpdesk-test-results-2026-12-04.md](docs/evidence/helpdesk-test-results-2026-12-04.md)
 
 ## SAST
 
-Bandit scan of `helpdesk/` (4 Dec 2026): 1 Low finding (`SECRET_KEY='dev'`).  
-Reports and screenshots: [docs/sast/](docs/sast/README.md)
+Bandit scan on `helpdesk/` (4 Dec 2026). One Low finding: `SECRET_KEY='dev'`.  
+See [docs/sast/](docs/sast/README.md)
 
 ## Docs
 
 - [Progress log](docs/progress-log.md)
 - [Commit history](docs/commit-history-log.md)
 - [Helpdesk plan](docs/helpdesk-plan.md)
+- [Security features](docs/security-features.md)
 - [Test evidence](docs/evidence/README.md)
-- [SAST (Bandit)](docs/sast/README.md)
+- [SAST](docs/sast/README.md)

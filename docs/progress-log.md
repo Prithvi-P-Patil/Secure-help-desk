@@ -55,23 +55,20 @@ I learnt more on password hashing , did a test coding (Flaskr),placeholders (SQL
 - Users: create / view / edit / delete **own** tickets only
 - Admin: view all tickets, set status **Open** or **Closed**, delete any ticket, manage roles at `/admin/users`
 - Seeded admin account on `init-db` (`admin` / `admin`)
-- Kept `flaskr/` and docs for coursework evidence
+- Kept `flaskr/` and docs
 
 ## Testing and docs – Friday 4 December 2026
 
 ### What I did
-- Ran full functional/security checks (register, tickets, ownership 403, XSS, admin, login redirect)
-- Stored evidence under `docs/evidence/` with a pass table and screenshots
-- Documented three major security features in `docs/security-features.md`
-- Updated README with features, roles, and security evidence links
-
-### Result
-Helpdesk MVP is demonstrable: user ticket CRUD, admin controls, and the three security checks are recorded for the CA.
+- Tested register, tickets, ownership 403, XSS, admin, and login redirect
+- Saved screenshots and a pass table in `docs/evidence/`
+- Wrote `docs/security-features.md`
+- Updated README
 
 ## SAST – Friday 4 December 2026
 
 ### What I did
 - Ran Bandit on `helpdesk/`
-- Saved txt/html/json reports and screenshots in `docs/sast/`
-- One Low finding: hardcoded `SECRET_KEY='dev'` (accepted for local demo)
+- Saved reports and screenshots in `docs/sast/`
+- One Low finding: `SECRET_KEY='dev'` (local testing only)
 

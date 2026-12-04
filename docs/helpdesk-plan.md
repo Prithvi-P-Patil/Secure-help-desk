@@ -1,7 +1,7 @@
 # Helpdesk Ticketing System – Basic Plan
 
 **Goal:** Turn the Flaskr foundation (auth, SQLite, sessions, ownership) into a Secure Helpdesk app.  
-**Deadline context:** CA due 7 Dec 2026 — keep the first version small and demonstrable.
+**Deadline context:** CA due 7 Dec 2026 — keep the first version small.
 
 ---
 
@@ -106,7 +106,7 @@ Option B: new package `helpdesk/` beside Flaskr — more files, more time.
 
 **Recommendation for the deadline:** Option A — reuse auth/db, swap blog → tickets.
 
-*Note: live entry is now `helpdesk/` via `app.py`; Flaskr stays as coursework practice.*
+*Note: live entry is `helpdesk/` via `app.py`; Flaskr is kept for practice.*
 
 ---
 

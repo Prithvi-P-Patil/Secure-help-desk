@@ -1,7 +1,7 @@
 # Test evidence
 
-Functional and security checks for the Secure Helpdesk app (4 Dec 2026).
+Date: 4 Dec 2026
 
-See [helpdesk-test-results-2026-12-04.md](helpdesk-test-results-2026-12-04.md) for the full pass table.
+Pass list: [helpdesk-test-results-2026-12-04.md](helpdesk-test-results-2026-12-04.md)
 
-Screenshots here cover register/login, XSS escaping, ownership **403**, admin ticket/user management, Open/Closed status, and login-required redirect.
+Screenshots cover register/login, XSS, ownership 403, admin tickets/users, status Open/Closed, and login redirect.

@@ -1,9 +1,7 @@
 # SAST — Bandit (4 December 2026)
 
-**Tool:** Bandit (Python static application security testing)  
-**Target:** `Secure-help-desk/helpdesk/`  
-
-## Commands used
+Tool: Bandit  
+Target: `helpdesk/`
 
 ```bash
 cd Secure-help-desk
@@ -22,19 +20,10 @@ bandit -r helpdesk -f json -o docs/sast/bandit-report.json
 | Medium | 0 |
 | Low | 1 |
 
-**Finding:** `B106` — possible hardcoded password/secret: `SECRET_KEY='dev'` in `helpdesk/__init__.py` (line 9)  
-**Decision:** Accepted for local coursework demo. For production, load the secret from an environment variable.
+Finding: B106 — `SECRET_KEY='dev'` in `helpdesk/__init__.py` line 9  
+Note: used for local testing only. Production should use an environment variable.
 
-## Folder contents
+## Files
 
-### Reports
-- `bandit-report.txt`
-- `bandit-report.html`
-- `bandit-report.json`
-- `bandit-console.txt`
-
-### Screenshots
-- `01-bandit-html-report.png`
-- `02-bandit-text-report.png`
-- `03-bandit-console-summary.png`
-- `04-sast-folder-contents.png`
+Reports: `bandit-report.txt`, `bandit-report.html`, `bandit-report.json`, `bandit-console.txt`  
+Screenshots: `01-bandit-html-report.png`, `02-bandit-text-report.png`, `03-bandit-console-summary.png`, `04-sast-folder-contents.png`

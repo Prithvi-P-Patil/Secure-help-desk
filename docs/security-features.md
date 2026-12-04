@@ -2,28 +2,28 @@
 
 ## 1. Ticket ownership (403)
 
-Only the ticket creator (or an admin) may edit or delete a ticket.  
-`helpdesk/tickets.py` → `get_ticket()` compares `created_by` to `g.user['id']` and calls `abort(403)` for other users.
+Only the owner or an admin can edit or delete a ticket.  
+In `helpdesk/tickets.py`, `get_ticket()` checks `created_by` against `g.user['id']` and returns 403 if it does not match.
 
-**Test:** log in as bob, open another user’s `/<id>/update` URL.  
-**Result:** Forbidden. Screenshot: `evidence/27-bob-403-edit-others-ticket.png`
+Test: log in as bob and open another user’s update URL.  
+Result: Forbidden. Screenshot: `evidence/27-bob-403-edit-others-ticket.png`
 
-## 2. XSS defence (auto-escape)
+## 2. XSS defence
 
-Ticket subject and description are rendered with Jinja `{{ ... }}`, which escapes HTML by default.
+Ticket text is shown with Jinja `{{ ... }}`, so HTML is escaped.
 
-**Test:** create a ticket whose body is `<script>alert('XSS')</script>`.  
-**Result:** text is shown; no alert runs. Screenshot: `evidence/23-xss-escaped-as-text.png`
+Test: create a ticket with body `<script>alert('XSS')</script>`.  
+Result: text only, no alert. Screenshot: `evidence/23-xss-escaped-as-text.png`
 
-## 3. Login required for ticket actions
+## 3. Login required
 
-Create / update / delete routes use `@login_required`. Guests are sent to `/auth/login`.
+Create, update and delete use `@login_required`.
 
-**Test:** log out, visit `/create`.  
-**Result:** redirect to login. Screenshot: `evidence/31-logout-create-redirects-login.png`
+Test: log out and open `/create`.  
+Result: redirect to login. Screenshot: `evidence/31-logout-create-redirects-login.png`
 
-## Also in place
+## Other controls
 
-- Password hashing (`generate_password_hash` / `check_password_hash`)
-- SQL placeholders (`?`) on all queries
-- Admin-only routes via `@admin_required` (manage users, status changes)
+- Password hashing
+- SQL placeholders (`?`)
+- Admin-only routes with `@admin_required`
