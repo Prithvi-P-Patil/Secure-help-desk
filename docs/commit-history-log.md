@@ -63,6 +63,12 @@ Status: README suitable for GitHub demo / CA appendix.
 Updated: `docs/progress-log.md`, this log  
 Status: Helpdesk MVP marked demonstrable for coursework.
 
+### 011 — (today) — Fri 4 Dec 2026
+**Add Bandit SAST reports and screenshots**  
+Added: `docs/sast/` (txt/html/json reports + evidence screenshots)  
+Updated: `README.md` SAST section  
+Status: Checklist item 25 — SAST completed with Bandit.
+
 ---
 
 ## Current tree
@@ -77,7 +83,8 @@ docs/commit-report.md
 docs/commit-history-log.md
 docs/helpdesk-plan.md
 docs/security-features.md
-docs/evidence/         → test screenshots + results
+docs/evidence/         → functional test screenshots + results
+docs/sast/             → Bandit SAST reports + screenshots
 ```
 
-*Updated 4 December 2026 after testing and documentation commits.*
+*Updated 4 December 2026 after SAST commit.*

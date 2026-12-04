@@ -68,3 +68,10 @@ I learnt more on password hashing , did a test coding (Flaskr),placeholders (SQL
 ### Result
 Helpdesk MVP is demonstrable: user ticket CRUD, admin controls, and the three security checks are recorded for the CA.
 
+## SAST – Friday 4 December 2026
+
+### What I did
+- Ran Bandit on `helpdesk/`
+- Saved txt/html/json reports and screenshots in `docs/sast/`
+- One Low finding: hardcoded `SECRET_KEY='dev'` (accepted for local demo)
+

@@ -51,9 +51,15 @@ Open http://127.0.0.1:5001/
 
 Full pass list: [docs/evidence/helpdesk-test-results-2026-12-04.md](docs/evidence/helpdesk-test-results-2026-12-04.md)
 
+## SAST
+
+Bandit scan of `helpdesk/` (4 Dec 2026): 1 Low finding (`SECRET_KEY='dev'`).  
+Reports and screenshots: [docs/sast/](docs/sast/README.md)
+
 ## Docs
 
 - [Progress log](docs/progress-log.md)
 - [Commit history](docs/commit-history-log.md)
 - [Helpdesk plan](docs/helpdesk-plan.md)
 - [Test evidence](docs/evidence/README.md)
+- [SAST (Bandit)](docs/sast/README.md)
