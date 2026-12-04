@@ -63,7 +63,7 @@ Status: README suitable for GitHub demo / CA appendix.
 Updated: `docs/progress-log.md`, this log  
 Status: Helpdesk MVP marked demonstrable for coursework.
 
-### 011 — (today) — Fri 4 Dec 2026
+### 011 —  — Fri 4 Dec 2026
 **Add Bandit SAST reports and screenshots**  
 Added: `docs/sast/` (txt/html/json reports + evidence screenshots)  
 Updated: `README.md` SAST section  
